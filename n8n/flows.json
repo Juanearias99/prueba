@@ -1,0 +1,24 @@
+[
+  {
+    "name": "Log de eventos",
+    "nodes": [
+      { "type": "Webhook", "path": "/log-event" },
+      { "type": "Google Sheets", "action": "append row" }
+    ]
+  },
+  {
+    "name": "Alerta de tareas bloqueadas",
+    "nodes": [
+      { "type": "Webhook", "path": "/check-blocked" },
+      { "type": "IF", "condition": "status == 'Bloqueada'" },
+      { "type": "Email", "to": "admin@example.com" }
+    ]
+  },
+  {
+    "name": "AI Agent",
+    "nodes": [
+      { "type": "Webhook", "path": "/ask-ai" },
+      { "type": "OpenAI", "prompt": "¿Qué tareas están bloqueadas?" }
+    ]
+  }
+]
