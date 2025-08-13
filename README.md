@@ -1,0 +1,1 @@
+Es un sistema Kanban que usa backend en FastAPI +SQLite, frontend en React, 
